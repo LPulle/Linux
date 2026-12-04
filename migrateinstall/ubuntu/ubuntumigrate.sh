@@ -33,7 +33,10 @@ sudo dselect update
 #sudo apt-get dselect-upgrade -y
 
 # for loop is much better to iterate through Package.list and install each item one by one
-for i in $(awk '{print$1}' ~/files/Package.list); do sudo apt-get -y install $i; done
+# for i in $(awk '{print$1}' ~/files/Package.list); do sudo apt-get -y install $i; done
+for i in $(awk '$2 == "install" {print $1}' ~/files/Package.list); do
+  sudo apt-get -y install "$i" || sudo dpkg --purge --force-all "$i"
+done
 
 # xargs is faster - you have to make the amended package list first
 # however if any fail the whole list fails so not as reliable so below not being used
