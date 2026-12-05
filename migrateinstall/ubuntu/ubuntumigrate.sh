@@ -25,6 +25,7 @@ sudo cp -nRf ~/files/sources.list* /etc/apt/
 sudo apt update
 sudo apt install dselect
 sudo dselect update
+apt --fix-broken install
 #apt-cache dumpavail > ~/temp_avail
 #sudo dpkg --merge-avail ~/temp_avail
 #rm ~/temp_avail
